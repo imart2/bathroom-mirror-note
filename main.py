@@ -22,6 +22,10 @@ def main():
     # The warmth must stay causal, not decorative: the compliment lands
     # because it survives the flaw named in the first half.
     assert "still my favorite view" in ENTRY
+    # Readable at a glance (judge criterion 5): one sentence, no clause
+    # that needs unpacking, well under the 140-character gate.
+    assert ENTRY.count(".") == 1
+    assert len(ENTRY.split()) <= 20
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(ENTRY)
